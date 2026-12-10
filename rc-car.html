@@ -7,51 +7,87 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<title>RC Car — Joelvis Jerez</title>
-<meta name="description" content="In progress: a five-person team designing, building and testing a radio-controlled car, including Ackermann steering and an FEA study of the chassis.">
+<title>“Monster Truck” Rescue Robot — Joelvis Jerez</title>
+<meta name="description" content="A five-person team designed, built and tested a radio-controlled rescue robot with Ackermann steering, a geared rear drive and a servo-driven rescue bucket. It completed the rescue mission for $258.64 of a $300 budget.">
 </head>
 <body class="prose">
 
 <header class="site-header">
 <div class="wrap">
 <a class="brand" href="index.html">← JOELVIS JEREZ</a>
-<span class="kicker">IN PROGRESS</span>
+<span class="kicker">PROJECT</span>
 </div>
 </header>
 
 <main>
 <section class="wrap p-hero">
-<div class="kicker">DESIGN TOOLS 2 · NOTRE DAME · FALL 2026</div>
-<h1>RC Car</h1>
-<p>A five-person team is designing, building and testing a radio-controlled car, from motor and gear selection through machined and 3D-printed parts. I lead the bill of materials and the steering and rear-wheel assemblies.</p>
+<div class="kicker">DESIGN TOOLS II · NOTRE DAME · FALL 2026</div>
+<h1>“Monster Truck” Rescue Robot</h1>
+<p>A five-person team designed, built and tested a radio-controlled rescue robot that drives around cones and over speed bumps, then picks up a rubber duck and a mini Squishmallow with a servo-driven bucket. I designed the rear-wheel drive, helped design the Ackermann steering, ran the bill of materials, and helped manufacture the robot.</p>
+<p style="margin-top:14px;font-size:17px;max-width:760px">Each team picked a theme. Ours was the RC car from <em>Toy Story</em>: googly eyes on the chassis, and rubber ducks dressed as Woody, Buzz and the aliens riding along.</p>
 <div class="facts">
-<div><span class="kicker">STATUS</span><strong class="hl">CAD done · parts ordered</strong></div>
+<div><span class="kicker">STATUS</span><strong class="hl">Complete · mission passed</strong></div>
 <div><span class="kicker">TEAM</span><strong>5 students</strong></div>
-<div><span class="kicker">MY ROLE</span><strong class="hl">BOM · steering &amp; rear-wheel lead</strong></div>
-<div><span class="kicker">NEXT</span><strong>Build, test, chassis FEA</strong></div>
+<div><span class="kicker">MY ROLE</span><strong class="hl">Rear drive design · BOM lead</strong></div>
+<div><span class="kicker">BUDGET</span><strong>$258.64 of $300</strong></div>
+</div>
+<div class="results" role="list" aria-label="Key results"><span class="rk">KEY RESULTS</span><div role="listitem"><b>Passed</b><span>the full rescue mission on test day</span></div><div role="listitem"><b>0.055 mm</b><span>max chassis deflection under full load (FEA)</span></div><div role="listitem"><b>$41</b><span>under the $300 budget across 34 BOM lines</span></div></div>
+</section>
+<section class="wrap"><div class="pair hero-media" style="margin-top:40px">
+<figure><img class="shot" src="rc-car-photo.jpg" alt="The finished rescue robot: aluminum grid chassis, blue 3D-printed battery case and rescue bucket, googly eyes and Toy Story rubber ducks" width="1200" height="900"><figcaption>The finished robot, with the 3D-printed battery case and rescue bucket in blue.</figcaption></figure>
+<figure><video src="rc-car-demo.mp4" poster="rc-car-poster.jpg" controls playsinline muted preload="metadata" aria-label="Video of the robot crossing a speed bump, looping a cone, passing between two cones and approaching a rescue target"></video><figcaption>Test day: the speed bump, the cone loop, the pass between two cones, and a rescue run.</figcaption></figure>
+</div></section>
+
+<section class="wrap block">
+<h2>The mission</h2>
+<p>The robot had to be driven by a 6-channel radio through an obstacle course: loop around one cone, pass between two cones, cross speed bumps and climb a ramp. A rubber duck and a mini Squishmallow were placed at random points along the path, and the robot had to pick both up with a servo-driven attachment and carry them without tipping. The battery also had to ride in a custom case mounted without zip ties, glue, tape or Velcro. Our robot completed the mission.</p>
+</section>
+
+<section class="wrap block">
+<h2>What I did</h2>
+<div class="credits">
+<div><b>Designed</b><span>The rear-wheel drive in SolidWorks: the motor mount, the gear reduction, and the rear axle with its bearings, collars and hubs.</span></div>
+<div><b>Helped design</b><span>The Ackermann steering. I was the only senior on the team who had taken Mechanisms and Machines, where we learned Ackermann geometry, so I guided the linkage design while a teammate modeled it.</span></div>
+<div><b>Managed</b><span>The bill of materials: 34 line items across five subsystems, kept under the $300 cap with parts from ServoCity and the course parts library.</span></div>
+<div><b>Built</b><span>Helped manufacture the parts and assemble the robot.</span></div>
 </div>
 </section>
 
-<section class="wrap two">
-<div>
-<h2>The project</h2>
-<p>Take an RC car from concept to driving hardware. The team selected the motor and gearing, designed the chassis, steering and drivetrain in CAD, and is now moving into fabrication with a mix of machined and 3D-printed parts. Once it's built, we'll test how it drives and run a finite element analysis of the chassis.</p>
+<section class="wrap block">
+<h2>How it works</h2>
+<ol class="steps">
+<li><div><b>Chassis</b><span>An aluminum grid plate on two U-channels, with a 3D-printed battery case that holds the 11.1 V, 5200 mAh LiPo securely and lets it slide out for charging.</span></div></li>
+<li><div><b>Steering</b><span>A servo drives an Ackermann linkage through 3D-printed left and right holsters, so the inner front wheel turns more sharply than the outer one and both roll around the same turn center instead of scrubbing.</span></div></li>
+<li><div><b>Rear drive (my design)</b><span>A 165 RPM planetary gear motor drives the rear axle through a 24-tooth pinion and a 48-tooth gear. That 2:1 reduction doubles the torque at the 96 mm rear wheels for climbing the ramp and getting over speed bumps.</span></div></li>
+<li><div><b>Rescue system</b><span>A second servo swings a 3D-printed bucket on a shaft held by pillow blocks, scooping up the duck and Squishmallow and holding them while the robot drives.</span></div></li>
+</ol>
+</section>
+
+<section class="wrap block">
+<h2>Checking the chassis with FEA</h2>
+<p>Before buying parts, the team modeled the chassis in SolidWorks Simulation with the weight of the battery, motor, servos and rescue system applied at their mounting points. The aluminum chassis deflects 0.055 mm at its worst point, under the battery, which is far too small to affect ground clearance or wheel alignment. The same plate in HDPE plastic would sag about 65 times more, and a finer mesh changed the result by only 1%, so we kept aluminum.</p>
+<div class="figs">
+<figure><a class="zoom" href="rc-car-fea.jpg"><img class="shot" src="rc-car-fea.jpg" alt="Vertical displacement plot of the chassis: maximum 0.055 mm downward in the middle, where the battery sits" width="1299" height="703" loading="lazy"></a><figcaption>Vertical displacement under full load. The deepest blue, 0.055 mm, is under the battery.</figcaption></figure>
+<div class="table-wrap">
+<table>
+<thead><tr><th>STUDY</th><th>MATERIAL</th><th class="num">ELEMENTS</th><th class="num">MAX DEFLECTION</th></tr></thead>
+<tbody>
+<tr class="ours"><td>Baseline (1.25 mm mesh)</td><td>Aluminum 6061</td><td class="num">1,412,098</td><td class="num">0.055 mm</td></tr>
+<tr><td>Material change</td><td>HDPE</td><td class="num">1,412,098</td><td class="num">3.578 mm</td></tr>
+<tr><td>Finer mesh (0.75 mm)</td><td>Aluminum 6061</td><td class="num">5,606,283</td><td class="num">0.056 mm</td></tr>
+</tbody>
+</table>
 </div>
-<div>
-<h2>My role</h2>
-<p>I own the bill of materials, tracking every purchased and fabricated part from design through ordering. I also lead two subsystems: the steering, built around an Ackermann linkage so the inner and outer front wheels turn about the same center, and the rear-wheel assembly.</p>
 </div>
 </section>
 
 <section class="wrap block last">
-<h2>Where it stands</h2>
-<div class="nums" role="list" aria-label="Project stages" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-<div role="listitem"><b>1 · Design</b><span>Done. The full CAD assembly is complete and running.</span></div>
-<div role="listitem"><b class="hl">2 · Order</b><span>Parts ordered from the BOM. Waiting on delivery.</span></div>
-<div role="listitem"><b>3 · Build</b><span>Machine and print the parts, then assemble the car.</span></div>
-<div role="listitem"><b>4 · Test &amp; FEA</b><span>Drive testing, plus an FEA study of the chassis.</span></div>
+<h2>Drawings</h2>
+<p>The team produced a 12-sheet drawing package to ASME Y14.5, with an exploded assembly, subassembly drawings and dimensioned drawings of every part we designed and 3D printed.</p>
+<div class="figs">
+<figure><a class="zoom" href="rc-car-assembly-drawing.png"><img class="shot" src="rc-car-assembly-drawing.png" alt="Final assembly drawing with an exploded view and a parts list of ten subassemblies" width="1430" height="1105" loading="lazy"></a><figcaption>Final assembly, exploded. Tap to open full size.</figcaption></figure>
+<figure><a class="zoom" href="rc-car-rear-axle-drawing.png"><img class="shot" src="rc-car-rear-axle-drawing.png" alt="Back axle assembly drawing: rear wheels, hubs, bearings, collars and gear on an 8 mm shaft" width="1430" height="1105" loading="lazy"></a><figcaption>The back axle assembly, part of the rear drive I designed.</figcaption></figure>
 </div>
-<p style="margin-top:20px">CAD renders, build photos, FEA results and test data will go here as the project moves forward.</p>
 </section>
 </main>
 
