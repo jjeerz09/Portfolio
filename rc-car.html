@@ -23,7 +23,7 @@
 <section class="wrap p-hero">
 <div class="kicker">DESIGN TOOLS II · NOTRE DAME · FALL 2026</div>
 <h1>“Monster Truck” Rescue Robot</h1>
-<p>A five-person team designed, built and tested a radio-controlled rescue robot that drives around cones and over speed bumps, then picks up a rubber duck and a mini Squishmallow with a servo-driven bucket. I designed the rear-wheel drive, helped design the Ackermann steering, ran the bill of materials, and helped manufacture the robot.</p>
+<p>A five-person team designed, built and tested a radio-controlled rescue robot that drives around cones and over speed bumps, then scoops up a rescue target, a rubber duck or mini Squishmallow, with a servo-driven bucket. I designed the rear-wheel drive, helped design the Ackermann steering, ran the bill of materials, and helped manufacture the robot.</p>
 <p style="margin-top:14px;font-size:17px;max-width:760px">Each team picked a theme. Ours was the RC car from <em>Toy Story</em>: googly eyes on the chassis, and rubber ducks dressed as Woody, Buzz and the aliens riding along.</p>
 <div class="facts">
 <div><span class="kicker">STATUS</span><strong class="hl">Complete · mission passed</strong></div>
@@ -40,16 +40,16 @@
 
 <section class="wrap block">
 <h2>The mission</h2>
-<p>The robot had to be driven by a 6-channel radio through an obstacle course: loop around one cone, pass between two cones, cross speed bumps and climb a ramp. A rubber duck and a mini Squishmallow were placed at random points along the path, and the robot had to pick both up with a servo-driven attachment and carry them without tipping. The battery also had to ride in a custom case mounted without zip ties, glue, tape or Velcro. Our robot completed the mission.</p>
+<p>The robot had to be driven by a 6-channel radio through an obstacle course: loop around one cone, pass between two cones, cross speed bumps and climb a ramp. A rescue target, a rubber duck or mini Squishmallow, was placed at a random point along the path, and the robot had to pick it up with a servo-driven attachment and carry it without tipping. The battery also had to ride in a custom case mounted without zip ties, glue, tape or Velcro. Our robot completed the mission.</p>
 </section>
 
 <section class="wrap block">
 <h2>What I did</h2>
 <div class="credits">
-<div><b>Designed</b><span>The rear-wheel drive in SolidWorks: the motor mount, the gear reduction, and the rear axle with its bearings, collars and hubs.</span></div>
+<div><b>Designed</b><span>The rear-wheel drive in SolidWorks: the motor, its mount and pinion, the 2:1 gear reduction, and the rear axle with its bearings, collars and hubs.</span></div>
 <div><b>Helped design</b><span>The Ackermann steering. I was the only senior on the team who had taken Mechanisms and Machines, where we learned Ackermann geometry, so I guided the linkage design while a teammate modeled it.</span></div>
 <div><b>Managed</b><span>The bill of materials: 34 line items across five subsystems, kept under the $300 cap with parts from ServoCity and the course parts library.</span></div>
-<div><b>Built</b><span>Helped manufacture the parts and assemble the robot.</span></div>
+<div><b>Built &amp; fixed</b><span>Helped manufacture and assemble the robot, then fixed its poor turning by moving the rear wheels in closer to the body.</span></div>
 </div>
 </section>
 
@@ -58,8 +58,8 @@
 <ol class="steps">
 <li><div><b>Chassis</b><span>An aluminum grid plate on two U-channels, with a 3D-printed battery case that holds the 11.1 V, 5200 mAh LiPo securely and lets it slide out for charging.</span></div></li>
 <li><div><b>Steering</b><span>A servo drives an Ackermann linkage through 3D-printed left and right holsters, so the inner front wheel turns more sharply than the outer one and both roll around the same turn center instead of scrubbing.</span></div></li>
-<li><div><b>Rear drive (my design)</b><span>A 165 RPM planetary gear motor drives the rear axle through a 24-tooth pinion and a 48-tooth gear. That 2:1 reduction doubles the torque at the 96 mm rear wheels for climbing the ramp and getting over speed bumps.</span></div></li>
-<li><div><b>Rescue system</b><span>A second servo swings a 3D-printed bucket on a shaft held by pillow blocks, scooping up the duck and Squishmallow and holding them while the robot drives.</span></div></li>
+<li><div><b>Rear drive (my design)</b><span>A 165 RPM planetary gear motor drives the rear axle through a 24-tooth pinion and a 48-tooth gear. That 2:1 reduction doubles the torque at the 96 mm rear wheels for climbing the ramp and getting over speed bumps. The team chose the motor after simulating the robot on the ramp in SolidWorks Motion to estimate the torque and speed it needed.</span></div></li>
+<li><div><b>Rescue system</b><span>A second servo swings a 3D-printed bucket on a shaft held by pillow blocks, scooping up the rescue target and holding it while the robot drives.</span></div></li>
 </ol>
 </section>
 
@@ -81,13 +81,26 @@
 </div>
 </section>
 
-<section class="wrap block last">
-<h2>Drawings</h2>
-<p>The team produced a 12-sheet drawing package to ASME Y14.5, with an exploded assembly, subassembly drawings and dimensioned drawings of every part we designed and 3D printed.</p>
+<section class="wrap block">
+<h2>CAD and drawings</h2>
+<p>The full robot was modeled in SolidWorks, with an exploded assembly and a 12-sheet drawing package to ASME Y14.5 covering every part we designed and 3D printed.</p>
 <div class="figs">
-<figure><a class="zoom" href="rc-car-assembly-drawing.png"><img class="shot" src="rc-car-assembly-drawing.png" alt="Final assembly drawing with an exploded view and a parts list of ten subassemblies" width="1430" height="1105" loading="lazy"></a><figcaption>Final assembly, exploded. Tap to open full size.</figcaption></figure>
-<figure><a class="zoom" href="rc-car-rear-axle-drawing.png"><img class="shot" src="rc-car-rear-axle-drawing.png" alt="Back axle assembly drawing: rear wheels, hubs, bearings, collars and gear on an 8 mm shaft" width="1430" height="1105" loading="lazy"></a><figcaption>The back axle assembly, part of the rear drive I designed.</figcaption></figure>
+<figure><a class="zoom" href="rc-car-cad.png"><img class="shot" src="rc-car-cad.png" alt="SolidWorks render of the assembled robot: grid-plate chassis, blue rescue bucket at the front, green battery case, four wheels" width="720" height="435" loading="lazy"></a><figcaption>Assembled CAD model.</figcaption></figure>
+<figure><a class="zoom" href="rc-car-cad-exploded.png"><img class="shot" src="rc-car-cad-exploded.png" alt="Exploded SolidWorks view showing the rescue bucket, battery case, chassis, Ackermann front axle and rear drive" width="792" height="660" loading="lazy"></a><figcaption>Exploded view: rescue bucket, battery case, chassis, steering and rear drive.</figcaption></figure>
 </div>
+<h3 style="margin-top:40px">My rear drive</h3>
+<div class="figs" style="margin-top:20px">
+<figure><a class="zoom" href="rc-car-rear-axle-cad.png"><img class="shot" src="rc-car-rear-axle-cad.png" alt="Render of the rear axle: two wheels on an 8 mm shaft with hubs, bearings, collars and the 48-tooth drive gear" width="887" height="647" loading="lazy"></a><figcaption>The rear axle, with the 48-tooth gear the motor's pinion drives.</figcaption></figure>
+<figure><a class="zoom" href="rc-car-motor-mount-drawing.png"><img class="shot" src="rc-car-motor-mount-drawing.png" alt="Back motor mount drawing: planetary gear motor, motor mount and 24-tooth pinion in an exploded view" width="1430" height="1105" loading="lazy"></a><figcaption>The motor, mount and pinion. Tap to open full size.</figcaption></figure>
+<figure><a class="zoom" href="rc-car-rear-axle-drawing.png"><img class="shot" src="rc-car-rear-axle-drawing.png" alt="Back axle assembly drawing: rear wheels, hubs, bearings, collars and gear on an 8 mm shaft" width="1430" height="1105" loading="lazy"></a><figcaption>The rear axle assembly. Tap to open full size.</figcaption></figure>
+</div>
+</section>
+
+<section class="wrap block last">
+<h2>Challenges and what we'd change</h2>
+<p><b>Turning.</b> With the rear wheels first mounted far out on the axle, the robot fought every turn. Both rear wheels sit on one solid axle with no differential, so they always spin at the same speed, even though the outer wheel has to travel farther in a turn. One wheel has to skid, and the wider the wheels are spaced, the bigger that mismatch. I moved the rear wheels in closer to the body, which cut the skid and made the robot turn much more easily.</p>
+<p style="margin-top:14px"><b>Rescue scoop.</b> The scoop was the weak point: it reliably carries one target, but it sometimes pushed the Squishmallow away during pickup. Next time we would enlarge the scoop to carry more and add a retaining claw so targets can't slide out.</p>
+<p style="margin-top:14px"><b>Overall,</b> the robot was easier to build than we expected, which we credit to designing every part for manufacturing and assembly from the start.</p>
 </section>
 </main>
 
