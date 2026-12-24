@@ -8,14 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <title>LevelHound: A Self-Leveling Quadruped — Joelvis Jerez</title>
-<meta name="description" content="In progress: a low-cost servo quadruped that keeps its payload level on slopes, using leg-based body leveling and a two-axis gimbal.">
+<meta name="description" content="A low-cost servo quadruped designed to keep its payload level on slopes, using leg-based body leveling and a two-axis gimbal.">
 </head>
 <body class="prose">
 
 <header class="site-header">
 <div class="wrap">
 <a class="brand" href="index.html">← JOELVIS JEREZ</a>
-<span class="kicker">IN PROGRESS</span>
+<span class="kicker">COURSE PROJECT</span>
 </div>
 </header>
 
@@ -23,13 +23,18 @@
 <section class="wrap p-hero">
 <div class="kicker">EE 40083 EXPERIMENTAL ROBOTICS · NOTRE DAME · FALL 2026</div>
 <h1>LevelHound</h1>
-<p>A low-cost, servo-driven robot dog that keeps whatever it carries level, whether it's walking on flat ground or standing on a slope. Built with teammate Ishmael Auqui.</p>
+<p>A low-cost, servo-driven robot dog designed to keep whatever it carries level, on flat ground or on a slope. Built with teammate Ishmael Auqui.</p>
 <div class="facts">
-<div><span class="kicker">STATUS</span><strong class="hl">All parts printed · assembly underway</strong></div>
+<div><span class="kicker">STATUS</span><strong class="hl">Prototype built · needs more tuning</strong></div>
 <div><span class="kicker">TEAM</span><strong>2 students</strong></div>
 <div><span class="kicker">HARDWARE</span><strong>ESP32 · 10 servos · 2 IMUs · load cell</strong></div>
-<div><span class="kicker">TARGET</span><strong>Payload within 3° of level on 25° slopes</strong></div>
+<div><span class="kicker">DESIGN TARGET</span><strong>Payload within 3° of level on 25° slopes</strong></div>
 </div>
+<div class="role" style="margin-top:32px"><b>My role:</b> I designed the robot and did all of the CAD, designed the electrical system, and designed and tuned the control code. Ishmael focused on assembly.</div>
+<figure class="hero-media">
+<a class="zoom" href="levelhound-robot.jpg"><img class="shot" src="levelhound-robot.jpg" alt="Front view of the finished LevelHound robot: blue 3D-printed body, four jointed legs, and a round payload tray on a gimbal" width="1600" height="1200"></a>
+<figcaption>The assembled robot. The round tray on top carries the payload.</figcaption>
+</figure>
 </section>
 
 <section class="wrap two">
@@ -39,47 +44,64 @@
 </div>
 <div>
 <h2>The idea</h2>
-<p>Level it twice. If the legs tilt the body back toward level first, a small two-axis gimbal on top only has to correct the leftover tilt. Our hypothesis is that this combination keeps the payload within 3° of level on slopes up to 25°, which a gimbal alone can't do.</p>
+<p>Level it twice. If the legs tilt the body back toward level first, a small two-axis gimbal on top only has to correct the leftover tilt. Our hypothesis is that this combination holds a payload steadier than a gimbal alone.</p>
 </div>
 </section>
 
 <section class="wrap block">
 <h2>Three behaviors</h2>
-<p>The robot switches between three states based on what its sensors read: an IMU on the body for tilt, a second IMU on the tray to check the payload, and a load cell under the payload for weight.</p>
+<p>The code switches between three states based on what the sensors read: an IMU on the body for tilt, a second IMU on the tray to check the payload, and a load cell under the payload for weight.</p>
 <div class="figs">
 <figure>
 <a class="zoom" href="levelhound-states.jpg"><img class="shot" src="levelhound-states.jpg" alt="Concept sketches of the three states: walking, crouching, and leveling on a slope" width="645" height="902" loading="lazy"></a>
 <figcaption>Our concept sketches of states A, B and C.</figcaption>
 </figure>
 <div class="nums" role="list" aria-label="Robot states" style="grid-template-columns:1fr">
-<div role="listitem"><b class="hl">A · Walk</b><span>The gimbal keeps the payload level while the robot walks.</span></div>
-<div role="listitem"><b>B · Crouch</b><span>When the load cell reads more than 300 g, the robot lowers itself for stability.</span></div>
+<div role="listitem"><b class="hl">A · Walk</b><span>Diagonal pairs of legs move together while the gimbal keeps the payload level.</span></div>
+<div role="listitem"><b>B · Crouch</b><span>When the load cell reads more than 300 g, the robot lowers its body for stability.</span></div>
 <div role="listitem"><b>C · Level</b><span>On slopes steeper than 15°, the legs level the body and the gimbal fine-tunes the rest.</span></div>
 </div>
 </div>
 </section>
 
 <section class="wrap block">
-<h2>Design so far</h2>
-<p>We moved the frame from laser-cut plywood to a fully 3D-printed chassis, still aiming for under 1.5 kg. Every printed part is now done, and we're assembling the robot. Each leg has two degrees of freedom (hip and knee) on aluminum servo brackets. The gimbal stacks the pitch and roll servos, with a 1 kg load cell under a 3D-printed payload bracket.</p>
+<h2>The build</h2>
+<p>I started with a laser-cut plywood design and moved to a fully 3D-printed one. The base then went from one piece to two, to make room for the gimbal and motors. Each leg has a hip and a knee servo on metal brackets. The gimbal stacks a roll servo and a pitch servo, with a 1 kg load cell under the printed tray.</p>
+<div class="figs">
+<figure>
+<a class="zoom" href="levelhound-top.jpg"><img class="shot" src="levelhound-top.jpg" alt="Top view of LevelHound showing the ESP32 and servo driver in one body section, the payload tray on its load cell in the middle, and an IMU in the other section" width="1340" height="1610" loading="lazy"></a>
+<figcaption>From above: the ESP32 (left) and servo driver (right) sit in one half of the body, with the tray and its load cell in the middle.</figcaption>
+</figure>
+<figure>
+<a class="zoom" href="levelhound-leg.jpg"><img class="shot" src="levelhound-leg.jpg" alt="Close-up of a LevelHound leg with its hip servo, metal bracket, knee servo and 3D-printed lower leg" width="1400" height="1356" loading="lazy"></a>
+<figcaption>Each leg has two joints: a hip servo in the body and a knee servo in the lower leg.</figcaption>
+</figure>
+</div>
+<div class="figs">
 <figure>
 <a class="zoom" href="levelhound-cad.jpg"><img class="shot" src="levelhound-cad.jpg" alt="CAD model of LevelHound: 3D-printed chassis with four two-joint servo legs" width="1302" height="1056" loading="lazy"></a>
-<figcaption>CAD assembly of the chassis and legs. Some parts aren't modeled yet.</figcaption>
+<figcaption>My earlier CAD assembly of the chassis and legs.</figcaption>
 </figure>
 <figure>
 <a class="zoom" href="levelhound-gimbal.jpg"><img class="shot" src="levelhound-gimbal.jpg" alt="Front and side view sketches of the two-axis gimbal with load cell" width="1298" height="512" loading="lazy"></a>
-<figcaption>Gimbal layout, front and side views.</figcaption>
+<figcaption>Gimbal layout sketch, front and side views.</figcaption>
 </figure>
+</div>
+</section>
+
+<section class="wrap block">
+<h2>Electronics</h2>
+<p>The ESP32 reads the sensors, picks the state and drives all ten servos. It also runs its own Wi-Fi network, so we drive the robot from a phone and see payload weight, tilt and current state live.</p>
 <div class="figs">
 <figure>
 <a class="zoom" href="levelhound-wiring.png"><img class="shot" src="levelhound-wiring.png" alt="Wiring schematic: 2S LiPo, fuse, switch, 5 V UBEC, ESP32, PCA9685 servo driver, two IMUs, and an HX711 load cell amplifier" width="1450" height="1360" loading="lazy"></a>
-<figcaption>Wiring schematic. Tap to open full size.</figcaption>
+<figcaption>My wiring schematic, with the intended battery power. Tap to open full size.</figcaption>
 </figure>
 <div class="table-wrap">
 <table>
 <thead><tr><th>SUBSYSTEM</th><th>COMPONENTS</th></tr></thead>
 <tbody>
-<tr><td>Power</td><td>2S LiPo (7.4 V) → 15 A fuse → switch → 5 V UBEC, feeding the servo rail (with a 1000 µF bulk capacitor) and the ESP32</td></tr>
+<tr><td>Power</td><td>Designed for a 2S LiPo (7.4 V) → 15 A fuse → switch → 5 V UBEC, with a 1000 µF capacitor on the servo rail. Tested on a bench supply.</td></tr>
 <tr><td>Control</td><td>ESP32 on a shared I²C bus (SDA G21, SCL G22)</td></tr>
 <tr><td>Actuation</td><td>PCA9685 16-channel servo driver: channels 0–7 legs, 8 gimbal roll, 9 gimbal pitch</td></tr>
 <tr><td>Servos</td><td>9 × MG996R (legs and roll), 1 × MG90S (pitch)</td></tr>
@@ -90,22 +112,72 @@
 </div>
 </section>
 
+<section class="wrap block">
+<h2>How the code works</h2>
+<p>One Arduino/C++ program on the ESP32 does everything. It reads the IMUs 100 times a second and updates all ten servos 50 times a second.</p>
+<ol class="steps">
+<li><div><b>Work out the tilt</b><span>Gyros are smooth but drift; accelerometers don't drift but are noisy. A complementary filter blends them, 98% gyro and 2% accelerometer, to get roll and pitch for the body and the tray.</span></div></li>
+<li><div><b>Pick a state</b><span>Crouch turns on above 300 g and off below 270 g. Slope leveling turns on above 15° and off below 12°, and takes priority over crouching. The gaps stop the robot from flickering between states when a reading sits right at the limit.</span></div></li>
+<li><div><b>Plan each foot</b><span>Walking is a trot: diagonal legs move together, half a cycle apart from the other pair. Each foot pushes back along the ground, then lifts 30 mm and swings forward. A step is 35 mm and a full cycle takes 1 second.</span></div></li>
+<li><div><b>Turn foot positions into joint angles</b><span>Inverse kinematics on the two 80 mm leg links gives the hip and knee angle for every foot position. To crouch, the code lowers the hips from 138 mm to 108 mm.</span></div></li>
+<li><div><b>Level the body</b><span>On a slope, the code keeps lengthening the legs on one side and shortening the other until the body IMU reads level. Each leg can shift up to 25 mm, enough to take out roughly 17° of tilt.</span></div></li>
+<li><div><b>Level the tray</b><span>The gimbal turns opposite to the body's tilt right away, then slowly trims out whatever the tray IMU still sees, up to 10°.</span></div></li>
+</ol>
+<pre class="code"><span class="c">// Tray IMU: slowly trim out the tilt that's left</span>
+gRollTrim  += 0.8 * TRAY_ROLL_SIGN  * tray.roll  * dt;
+gPitchTrim += 0.8 * TRAY_PITCH_SIGN * tray.pitch * dt;
+
+<span class="c">// Body IMU: cancel the body's tilt right away</span>
+writeJoint(gRoll,  -(body.roll  + gRollTrim));
+writeJoint(gPitch, -(body.pitch + gPitchTrim));</pre>
+<p class="note">Excerpt from the gimbal code, leaving out the lines that cap the trim at 10°.</p>
+<p style="margin-top:28px">The phone controls are a web page served by the robot itself. While it walks, the phone repeats the command every 0.2 seconds. If the robot hears nothing for a full second, it stops, so a dropped connection can't leave it walking.</p>
+</section>
+
+<section class="wrap block">
+<h2>How it's tuned</h2>
+<p>The settings sit at the top of the program, so I could change one, upload and try again. I worked from the hardware up, because a crooked leg makes every later step misleading.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>STEP</th><th>WHAT I ADJUST</th><th>HOW</th></tr></thead>
+<tbody>
+<tr><td>1. Zero the servos</td><td>Horn position, then a trim for each joint</td><td>A calibration mode sends every servo to 90° so the horns go on in the default stance. Trims fix what's left; mine ran from −27° to +18°.</td></tr>
+<tr><td>2. Zero the sensors</td><td>Gyro bias and empty-tray weight</td><td>Automatic at startup, with the robot still, level and unloaded.</td></tr>
+<tr><td>3. Scale the load cell</td><td>Counts per gram</td><td>Put a known weight on the tray and correct by shown ÷ actual.</td></tr>
+<tr><td>4. Check directions</td><td>A + or − sign for each leveling axis</td><td>Tilt the robot by hand. If a correction makes the tilt worse, flip its sign.</td></tr>
+<tr><td>5. Tune the walk</td><td>Step length, foot lift, cycle time, hip height</td><td>Change one at a time and watch how it walks.</td></tr>
+<tr><td>6. Tune the leveling</td><td>Correction speed for the legs and the tray</td><td>Too low reacts slowly; too high overshoots and wobbles.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="wrap block">
+<h2>What went wrong, and the fix</h2>
+<p>Late in the build, the motors stopped responding properly. We traced it to the power system.</p>
+<ol class="steps">
+<li><div><b>Symptom</b><span>Servos misbehaved, and we measured voltage drops across the servo row.</span></div></li>
+<li><div><b>Cause</b><span>The 5 V regulator (UBEC) had failed and was putting out well above 5 V, which likely damaged the servo driver board.</span></div></li>
+<li><div><b>Fix</b><span>We replaced the driver and switched to a bench power supply. That brought the motors back, and we could run the robot from the phone.</span></div></li>
+</ol>
+</section>
+
 <section class="wrap block last">
-<h2>How we'll test it</h2>
-<p>An adjustable ramp from 5° to 25° and a cup of water on the tray. The tray IMU built into the robot measures payload tilt directly. We set pass/fail targets before building anything:</p>
+<h2>Where it stands</h2>
+<p>Testing didn't go as well as we hoped. The robot is assembled, the servos are calibrated and it responds to the phone, but walking and gimbal leveling never worked smoothly together. The power failure also cost us the time we had set aside for tuning and the full experiments. We didn't confirm our hypothesis, and we have no measured results against the targets we set:</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>TEST</th><th>TARGET</th></tr></thead>
 <tbody>
-<tr><td>Slope</td><td>Payload tilt ≤ 3° from 0–25°, and lower than gimbal-only at 20° and 25°</td></tr>
+<tr><td>Slope</td><td>Payload tilt ≤ 3° on slopes up to 25°, and lower than with the gimbal alone</td></tr>
 <tr><td>Walking</td><td>Payload tilt ≤ 5° RMS, at least 50% lower than with the gimbal off</td></tr>
 <tr><td>Slope mode</td><td>Triggers within 2 s of passing 15°, with no false triggers over 2 min of flat walking</td></tr>
 <tr><td>Crouch mode</td><td>Triggers correctly above 300 g in at least 9 of 10 trials</td></tr>
-<tr><td>Spill</td><td>A cup filled to 1 cm below the rim loses under 2 g of water on a flat walk and a ramp</td></tr>
+<tr><td>Spill</td><td>A cup filled to 1 cm below the rim loses under 2 g of water per trial</td></tr>
 </tbody>
 </table>
 </div>
-<p style="margin-top:20px">Results will go here once testing wraps up at the end of the semester.</p>
+<p style="margin-top:28px"><strong>What's next:</strong> a reliable battery supply so it can run untethered, gait and gimbal tuning, then the full test plan.</p>
 </section>
 </main>
 

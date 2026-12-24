@@ -14,7 +14,7 @@
 
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="index.html">JOELVIS JEREZ</a>
+<a class='brand' href="index.html">JOELVIS JEREZ</a>
 <nav class="nav" aria-label="Main">
 <a href="#work">Work</a>
 <a href="#about">About</a>
@@ -34,25 +34,19 @@
 </div>
 </section>
 
-<section id="work" class="band">
-<div class="wrap">
-<div class="section-head"><h2>In progress</h2><span>FALL 2026</span></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">
-<a class="tile" href="levelhound.html" style="color:var(--ink);text-decoration:none">
-<img src="levelhound-cad.jpg" alt="CAD model of the LevelHound quadruped" style="width:100%;aspect-ratio:4/3;object-fit:contain;border:1px solid var(--line);background:var(--white)" loading="lazy">
-<div class="kicker">EE 40083 EXPERIMENTAL ROBOTICS</div>
-<h3>LevelHound →</h3>
-<p>A low-cost servo quadruped designed to keep its payload level on slopes up to 25°, using its legs and a two-axis gimbal. All parts printed; assembly underway.</p>
-</a>
-</div>
-</div>
-</section>
-
-<section class="wrap work" style="padding-top:64px">
+<section id="work" class="wrap work">
 <div class="section-head"><h2>Featured work</h2></div>
 <div class="grid">
 
-<a class="card" href="rc-car.html">
+<a class='card' href="levelhound.html">
+<img class="media" src="levelhound-card.jpg" alt="LevelHound: blue 3D-printed four-legged robot with a round payload tray on top" width="800" height="600" loading="lazy">
+<div class="kicker">COURSE · EXPERIMENTAL ROBOTICS · FALL 2026</div>
+<h3>LevelHound: Self-Leveling Quadruped →</h3>
+<p>A low-cost, four-legged robot designed to keep its payload level using its legs and a two-axis gimbal. I did all of the CAD, designed the electronics, and designed and tuned the ESP32 control code.</p>
+<div class="stat">Prototype built · 10 servos · 2 IMUs · load cell</div>
+</a>
+
+<a class='card' href="rc-car.html">
 <img class="media" src="rc-car-card.jpg" alt="The team's rescue robot: aluminum chassis, blue 3D-printed rescue bucket and battery case, googly eyes and Toy Story rubber ducks" width="800" height="600" loading="lazy">
 <div class="kicker">COURSE · DESIGN TOOLS II · FALL 2026</div>
 <h3>“Monster Truck” Rescue Robot&nbsp;→</h3>
@@ -60,7 +54,7 @@
 <div class="stat">Mission passed · $258.64 of $300 · 0.055 mm FEA deflection</div>
 </a>
 
-<a class="card" href="barletta.html">
+<a class='card' href="barletta.html">
 <div class="thumb">
 <svg viewBox="0 0 400 300" role="img" aria-label="Diagram of a five-phase evaluation plan with three phases complete">
 <line x1="40" y1="150" x2="360" y2="150" stroke="#C9CDC4" stroke-width="5"/>
@@ -78,7 +72,7 @@
 <div class="stat">67 models audited · base models validated on the floor</div>
 </a>
 
-<a class="card" href="engines.html">
+<a class='card' href="engines.html">
 <div class="thumb">
 <svg viewBox="0 0 400 300" role="img" aria-label="Chart of relative Mach number at three compressor slices, all under the 1.2 limit">
 <g stroke="#E1E4DE"><line x1="30" y1="250" x2="380" y2="250"/><line x1="30" y1="150" x2="380" y2="150"/></g>
@@ -96,7 +90,7 @@
 <div class="stat">100 lbf turbofan sized for Mach 0.8 at 35,000 ft</div>
 </a>
 
-<a class="card" href="robot-arm.html">
+<a class='card' href="robot-arm.html">
 <img class="media" src="robot-letter-h-poster.jpg" alt="Orange Braccio robot arm holding a marker over paper" width="800" height="600" loading="lazy">
 <div class="kicker">COURSE · INTRO TO ROBOTICS · FALL 2025</div>
 <h3>A Robot Arm That Writes →</h3>
@@ -104,7 +98,7 @@
 <div class="stat">Forward + inverse kinematics on real hardware</div>
 </a>
 
-<a class="card" href="car-audio.html">
+<a class='card' href="car-audio.html">
 <img class="media portrait" src="car-audio-system.jpg" alt="Car audio system with trunk subwoofers and two outside speaker boxes" width="800" height="600" loading="lazy">
 <div class="kicker">PERSONAL PROJECT</div>
 <h3>Car Audio System →</h3>
@@ -112,7 +106,7 @@
 <div class="stat">Big 3 upgrade · oscilloscope-tuned</div>
 </a>
 
-<a class="card" href="heatsink.html">
+<a class='card' href="heatsink.html">
 <img class="media" src="heatsink-final-sim.jpg" alt="Simulated temperature of the final heat sink design" width="800" height="600" loading="lazy">
 <div class="kicker">COURSE · AME LAB II · FALL 2025</div>
 <h3>Heat Sink Design &amp; CFD Validation →</h3>
@@ -120,7 +114,7 @@
 <div class="stat">8.1 K cooler · simulation validated against the lab test</div>
 </a>
 
-<a class="card" href="beam.html">
+<a class='card' href="beam.html">
 <img class="media" src="beam-test-2.jpg" alt="Foam beam with internal stiffeners in a load frame" width="800" height="600" loading="lazy">
 <div class="kicker">COURSE · AME LAB II · FALL 2025</div>
 <h3>Build-A-Beam →</h3>
@@ -128,7 +122,7 @@
 <div class="stat">3.8× the load: 30 → 114 lbf</div>
 </a>
 
-<a class="card" href="catapult.html">
+<a class='card' href="catapult.html">
 <img class="media" src="catapult-built.jpg" alt="Finished team catapult on a workbench" width="800" height="600" loading="lazy">
 <div class="kicker">COURSE · DESIGN TOOLS 1 · SPRING 2025</div>
 <h3>The Batapult →</h3>
@@ -168,7 +162,7 @@
 </div>
 <div>
 <h3>Tools &amp; skills</h3>
-<p class="skills">SolidWorks (CAD/CAM) · Fusion 360 · SolidWorks Flow Simulation · MATLAB · Python · C/C++ (microcontrollers) · Excel · 3D printing · Metalworking &amp; machining · Fluent Spanish</p>
+<p class="skills">SolidWorks (CAD/CAM) · Onshape · Fusion 360 · SolidWorks Flow Simulation · MATLAB · Python · C/C++ (microcontrollers) · Excel · 3D printing · Metalworking &amp; machining · Fluent Spanish</p>
 </div>
 </div>
 </section>
