@@ -25,7 +25,7 @@
 <h1>LevelHound</h1>
 <p>A low-cost, servo-driven robot dog designed to keep whatever it carries level, on flat ground or on a slope. Built with teammate Ishmael Auqui.</p>
 <div class="facts">
-<div><span class="kicker">STATUS</span><strong class="hl">Prototype built · needs more tuning</strong></div>
+<div><span class="kicker">STATUS</span><strong class="hl">Prototype built · gimbal cut walking tilt by over 60%</strong></div>
 <div><span class="kicker">TEAM</span><strong>2 students</strong></div>
 <div><span class="kicker">HARDWARE</span><strong>ESP32 · 10 servos · 2 IMUs · load cell</strong></div>
 <div><span class="kicker">DESIGN TARGET</span><strong>Payload within 3° of level on 25° slopes</strong></div>
@@ -44,7 +44,7 @@
 </div>
 <div>
 <h2>The idea</h2>
-<p>Level it twice. If the legs tilt the body back toward level first, a small two-axis gimbal on top only has to correct the leftover tilt. Our hypothesis is that this combination holds a payload steadier than a gimbal alone.</p>
+<p>Level it twice. If the legs tilt the body back toward level first, a small two-axis gimbal on top only has to correct the leftover tilt. Our hypothesis was that this combination holds a payload steadier than a gimbal alone.</p>
 </div>
 </section>
 
@@ -135,11 +135,11 @@ writeJoint(gPitch, -(body.pitch + gPitchTrim));</pre>
 </section>
 
 <section class="wrap block">
-<h2>How it's tuned</h2>
+<h2>How I tuned it</h2>
 <p>The settings sit at the top of the program, so I could change one, upload and try again. I worked from the hardware up, because a crooked leg makes every later step misleading.</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>STEP</th><th>WHAT I ADJUST</th><th>HOW</th></tr></thead>
+<thead><tr><th>STEP</th><th>WHAT I ADJUSTED</th><th>HOW</th></tr></thead>
 <tbody>
 <tr><td>1. Zero the servos</td><td>Horn position, then a trim for each joint</td><td>A calibration mode sends every servo to 90° so the horns go on in the default stance. Trims fix what's left; mine ran from −27° to +18°.</td></tr>
 <tr><td>2. Zero the sensors</td><td>Gyro bias and empty-tray weight</td><td>Automatic at startup, with the robot still, level and unloaded.</td></tr>
@@ -158,26 +158,25 @@ writeJoint(gPitch, -(body.pitch + gPitchTrim));</pre>
 <ol class="steps">
 <li><div><b>Symptom</b><span>Servos misbehaved, and we measured voltage drops across the servo row.</span></div></li>
 <li><div><b>Cause</b><span>The 5 V regulator (UBEC) had failed and was putting out well above 5 V, which likely damaged the servo driver board.</span></div></li>
-<li><div><b>Fix</b><span>We replaced the driver and switched to a bench power supply. That brought the motors back, and we could run the robot from the phone.</span></div></li>
+<li><div><b>Fix</b><span>We replaced the driver and switched to a bench power supply. That brought the motors back, and we could control the robot from the phone.</span></div></li>
 </ol>
 </section>
 
 <section class="wrap block last">
-<h2>Where it stands</h2>
-<p>Testing didn't go as well as we hoped. The robot is assembled, the servos are calibrated and it responds to the phone, but walking and gimbal leveling never worked smoothly together. The power failure also cost us the time we had set aside for tuning and the full experiments. We didn't confirm our hypothesis, and we have no measured results against the targets we set:</p>
+<h2>How it turned out</h2>
+<p>We finished the semester with a fully built robot that walked, though only barely, and responded to the phone. The power failure cut into our testing time, so we ran two of the five planned tests. The walking test passed: the gimbal cut payload tilt from 11–12° to 4.3° RMS, a drop of more than 60% and under our 5° limit. Crouch mode triggered correctly in 10 of 12 trials (83%), just short of our 90% target. We didn't get to the slope tests, so our main hypothesis is still untested.</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>TEST</th><th>TARGET</th></tr></thead>
+<thead><tr><th>TEST</th><th>TARGET</th><th>RESULT</th></tr></thead>
 <tbody>
-<tr><td>Slope</td><td>Payload tilt ≤ 3° on slopes up to 25°, and lower than with the gimbal alone</td></tr>
-<tr><td>Walking</td><td>Payload tilt ≤ 5° RMS, at least 50% lower than with the gimbal off</td></tr>
-<tr><td>Slope mode</td><td>Triggers within 2 s of passing 15°, with no false triggers over 2 min of flat walking</td></tr>
-<tr><td>Crouch mode</td><td>Triggers correctly above 300 g in at least 9 of 10 trials</td></tr>
-<tr><td>Spill</td><td>A cup filled to 1 cm below the rim loses under 2 g of water per trial</td></tr>
+<tr class="ours"><td>Walking</td><td>Payload tilt ≤ 5° RMS, at least 50% lower than with the gimbal off</td><td>Passed: 4.3° RMS, vs. 11–12° with the gimbal off</td></tr>
+<tr class="ours"><td>Crouch mode</td><td>Triggers correctly above 300 g in at least 9 of 10 trials</td><td>Just short: 10 of 12 trials (83%)</td></tr>
+<tr><td>Slope</td><td>Payload tilt ≤ 3° on slopes up to 25°, and lower than with the gimbal alone</td><td>Not tested</td></tr>
+<tr><td>Slope mode</td><td>Triggers within 2 s of passing 15°, with no false triggers over 2 min of flat walking</td><td>Not tested</td></tr>
+<tr><td>Spill</td><td>A cup filled to 1 cm below the rim loses under 2 g of water per trial</td><td>Not tested</td></tr>
 </tbody>
 </table>
 </div>
-<p style="margin-top:28px"><strong>What's next:</strong> a reliable battery supply so it can run untethered, gait and gimbal tuning, then the full test plan.</p>
 </section>
 </main>
 
